@@ -27,3 +27,13 @@ All three roles now work together on shared demo data in one browser (same local
 
 Login: customer@example.com / password123
 Journey to test: customer books quickpipe -> scans QR/pays -> provider accepts in a second browser profile -> complete -> bill.
+
+# FixNear - Week 4: Backend core + linking all three apps
+
+Express + MongoDB API: auth (JWT/bcrypt, roles), providers, requests with ticket numbers (FN-2100+), provider payment QR, escrow-style demo payments, bills, notifications, admin endpoints (overview, requests, providers, commission, payments). Apps now call the real API (VITE_USE_MOCK=false).
+Payments run in simulated demo mode (ALLOW_SIMULATED_PAYMENTS=true). Classifier is the Naive Bayes model only.
+Run the whole system:
+1. Backend: `cd fixnear-backend && cp .env.example .env` (fill MONGODB_URI with YOUR Atlas or local URI, and a new JWT_SECRET; never commit .env), then `npm install && npm run seed && npm run dev` (seed ERASES the database it points at; use a dev database).
+2. Admin: `cd fixnear-admin && cp .env.example .env && npm install && npm run dev` (port 5174)
+3. Mobile: `cd fixnear-mobile && cp .env.example .env && npm install && npm run dev` (port 5173)
+Check: log in as each role with the seed accounts (password123): admin@fixnear.com, customer@example.com, quickpipe@example.com.
