@@ -1,7 +1,7 @@
 // Thin fetch client for the FixNear API (see docs/API.md).
 import { mockApi } from './mockApi.js';
 
-const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false';
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
 const KEY = 'fixnear.session';
 
